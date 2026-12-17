@@ -8,6 +8,25 @@ A robot starts on square 2. It can move one square left or right. Can it find th
 
 The [environment](environment.py) pays **−1** for an ordinary move, **−100** for entering fire and **+100** for reaching the treasure. The last move earns only the terminal reward. Four moves right earn −1 −1 −1 +100 = **97 points**. Two moves left earn −101.
 
+[Try the simulator](#interactive-simulator) · [Random walk](#start-with-a-random-walk) · [Q-learning setup](#train-the-robot) · [Experiments](#which-settings-helped) · [Charts](#read-the-learning-curves)
+
+## Interactive simulator
+
+![At episode 37 the robot explores left from position 5, even though right has a higher estimate.](results/simulator.png)
+
+**Why did it turn away from the treasure?** In the example above, the robot just moved left from 5 to 4. It already estimates that right is better, but it still explores on about 27% of decisions. The highlighted row shows its new position. The line above the table shows the move it just made.
+
+After the [Windows setup](#train-the-robot), run this from the repository root.
+
+```powershell
+.\.venv\Scripts\python.exe simulator.py
+```
+
+1. Choose **Q-learning** and click **Step** twice. With seed 42, the robot falls into the fire. Look at the left score in row 1.
+2. Click **Step** again. A new episode starts at position 2. Notice that the table remembers the previous mistake.
+3. Press **Resume** and switch to **Fast** for the remaining episodes. Pause at any time to compare both directions. Fast mode performs 15 moves per frame.
+4. Press **Reset** to clear the table and switch to **Random walk**. This agent makes no estimates. Compare the number of goals after 300 episodes.
+
 ## Start with a random walk
 
 The [random agent](agents.py) flips a fair coin at each step. Run this example from the project directory in Python 3.11.
@@ -76,3 +95,7 @@ Changing α to 0.05 or 0.5 gave 97.34% and 97.68% training success respectively.
 The upper charts average 30 runs and smooth the last ten episodes. Higher scores reward shorter successful trips. The lower charts follow a single run with seed 42. The dashed line marks the optimal discounted return from the start. The star in each row marks the larger estimate. Follow the stars from state 2 to read the learned route.
 
 Run `python visualization.py` after `python experiments.py` to rebuild the figure.
+
+## Check the project
+
+Run `python -m unittest discover -s tests` in the activated environment. The tests cover movement, rewards, terminal states, timeouts, Q updates, repeatable experiments, the learned route and simulator controls.
