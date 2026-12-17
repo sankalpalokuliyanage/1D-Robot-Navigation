@@ -68,3 +68,11 @@ Run `python experiments.py` with the project environment active. We used seeds 0
 **Why can 61% and 100% both be correct?** A robot exploring 80% of the time often makes a wrong turn even after learning the best route. With exploration switched off for evaluation, all 30 tables in that group led straight to the treasure.
 
 Changing α to 0.05 or 0.5 gave 97.34% and 97.68% training success respectively. With γ = 0, the robot cannot use future treasure to distinguish ordinary moves. At γ = 0.5 and 0.99 all 30 runs found the shortest route in evaluation. These results describe this seven-square world only.
+
+## Read the learning curves
+
+![Learning curves and a learned Q-table](results/learning.png)
+
+The upper charts average 30 runs and smooth the last ten episodes. Higher scores reward shorter successful trips. The lower charts follow a single run with seed 42. The dashed line marks the optimal discounted return from the start. The star in each row marks the larger estimate. Follow the stars from state 2 to read the learned route.
+
+Run `python visualization.py` after `python experiments.py` to rebuild the figure.
