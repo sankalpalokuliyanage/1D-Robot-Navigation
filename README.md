@@ -51,3 +51,20 @@ $$Q(s,a) \leftarrow Q(s,a) + \alpha [r + \gamma \max_b Q(s',b) - Q(s,a)]$$
 **Watch the reward travel backward.** The first right move from 5 into the treasure updates Q(5, right) from 0 to 20. If the robot later moves from 4 to 5 with Q(4, right) still zero, its target is −1 + 0.9 × 20 = 17. Its new score is 3.4.
 
 The [training loop](training.py) resets the robot after each trip and keeps the Q-table. A timeout stops the trip but still allows the last update to use the next state's value. The final greedy test freezes the table, turns off exploration and breaks ties to the left. The best route is **2 → 3 → 4 → 5 → 6**. Its score is 97 and its discounted return at γ = 0.9 is 70.19.
+
+## Which settings helped?
+
+Run `python experiments.py` with the project environment active. We used seeds 0–29 for each of ten settings, with 300 episodes per seed. The [summary](results/summary.csv) includes all settings and the [episode data](results/episodes.csv) tracks changes over time.
+
+| Setting | Mean score | Goal rate during training | Shortest route after training |
+| --- | ---: | ---: | ---: |
+| Random walk | −40.17 | 33.32% | No learned table |
+| Default Q-learning | 91.92 | 97.74% | 30/30 |
+| No future reward (γ = 0) | 58.65 | 85.40% | 0/30 |
+| Fixed ε = 0.10 | 95.26 | 99.38% | 30/30 |
+| Fixed ε = 0.80 | 15.35 | 61.30% | 30/30 |
+| Faster decay (×0.90) | 94.38 | 98.86% | 30/30 |
+
+**Why can 61% and 100% both be correct?** A robot exploring 80% of the time often makes a wrong turn even after learning the best route. With exploration switched off for evaluation, all 30 tables in that group led straight to the treasure.
+
+Changing α to 0.05 or 0.5 gave 97.34% and 97.68% training success respectively. With γ = 0, the robot cannot use future treasure to distinguish ordinary moves. At γ = 0.5 and 0.99 all 30 runs found the shortest route in evaluation. These results describe this seven-square world only.
